@@ -122,7 +122,7 @@ class Trader:
                 self.trade_count += 1
             if len(orders) >= self.max_orders:
                 break
-        return {"seq": seq, "orders": orders[:self.max_orders]}
+        return {"type": "reply", "seq": seq, "orders": orders[:self.max_orders]}
 
 
 def main():
