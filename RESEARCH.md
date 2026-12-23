@@ -18,6 +18,8 @@ Title saturation counts from the supplied brief: solana (3), paper (2), autonomo
 
 ## 3. Rules
 
+Protocol correction: every batch response includes `type: reply`, and each buy or sell order includes numeric `max_slippage_bps: 100` as required by the replay harness.
+
 - Gate: satisfy at least eight trades and max drawdown ≤25%; rank eligible entries by net PnL, descending. Prize eligibility additionally requires net PnL strictly above buy-and-hold; qualifying outside paid places earns nothing.
 - Force_Last quota: up to five submissions per day before the deadline (as stated in the competition brief); this is a submission allowance, not a trading action.
 - Pairwise margin/Swiss/playoff: not applicable; this is a metric-ranked leaderboard, not a head-to-head bracket.

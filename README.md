@@ -12,7 +12,7 @@ Run with:
 python3 main.py < input.jsonl
 ```
 
-Verification: the coordinator mock returned 80 sequence-matched replies (`seq` 1..80), with 22 buys and 178 sells; two runs were byte-identical and exited with rc 0.
+Verification: 80 batches starting at `seq` 0 returned 80 `type: reply` responses (rc 0). The first reply was `{"type":"reply","seq":0,"orders":[]}`; all emitted orders included numeric `max_slippage_bps: 100`. This run emitted 86 buys and 0 sells.
 
 Criterion 1: “Template: the house template solana-bars-1h, the harness, scorer, leaderboard and sandbox limits of the house's own competition solana-bars-1h-01, and a prize rule of its own (Beat buy-and-hold, below); the sponsor wrote none of the scoring and uploaded no code or data” -> “Breadth-gated relative strength with volatility-scaled exposure and capped positions.”
 

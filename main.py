@@ -98,6 +98,7 @@ class Trader:
             if current > 0 and (targets[symbol] == 0 or trailing_exit):
                 orders.append({"symbol": symbol, "side": "sell",
                                "qty": str(current),
+                               "max_slippage_bps": 100,
                                "client_id": "%s-exit-%s" % (seq, symbol)})
                 self.trade_count += 1
                 self.cooldown[symbol] = 2
@@ -108,6 +109,7 @@ class Trader:
                 if excess_qty > 0:
                     orders.append({"symbol": symbol, "side": "sell",
                                    "qty": str(excess_qty),
+                                   "max_slippage_bps": 100,
                                    "client_id": "%s-trim-%s" % (seq, symbol)})
                     self.trade_count += 1
                     if len(orders) >= self.max_orders:
@@ -118,6 +120,7 @@ class Trader:
                 notional = min(delta, cash - fee_reserve)
                 orders.append({"symbol": symbol, "side": "buy",
                                "notional_quote_units": str(max(MIN_TRADE, notional)),
+                               "max_slippage_bps": 100,
                                "client_id": "%s-enter-%s" % (seq, symbol)})
                 self.trade_count += 1
             if len(orders) >= self.max_orders:
